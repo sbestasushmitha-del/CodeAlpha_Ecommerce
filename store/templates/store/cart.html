@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #1565c0;
+        }
+
+        .cart-card {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        a {
+            background: #1565c0;
+            color: white;
+            padding: 12px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 10px;
+        }
+
+        a:hover {
+            background: #0d47a1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Shopping Cart</h1>
+
+    {% for item in cart_items %}
+
+        <div class="cart-card">
+
+            <h2>{{ item.product.name }}</h2>
+
+            <p>Quantity: {{ item.quantity }}</p>
+
+            <p>Price: ₹{{ item.product.price }}</p>
+
+            <h3>Total: ₹{{ item.total }}</h3>
+
+        </div>
+
+    {% empty %}
+
+        <h3>Your Cart is Empty</h3>
+
+    {% endfor %}
+
+    <h2>Grand Total: ₹{{ total }}</h2>
+
+    <a href="/">Continue Shopping</a>
+
+    <a href="{% url 'checkout' %}">Proceed to Checkout</a>
+
+</body>
+</html>

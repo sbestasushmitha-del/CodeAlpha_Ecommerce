@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Details</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f6f9;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .product {
+            background: white;
+            padding: 25px;
+            margin: auto;
+            width: 60%;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        img {
+            width: 300px;
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        a, button {
+            background: #1565c0;
+            color: white;
+            padding: 12px 18px;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="product">
+
+        <h1>{{ product.name }}</h1>
+
+        {% if product.image %}
+            <img src="{{ product.image }}" alt="{{ product.name }}">
+        {% endif %}
+
+        <p>{{ product.description }}</p>
+
+        <h2>Price: ₹{{ product.price }}</h2>
+
+        <a href="{% url 'add_to_cart' product.id %}">
+            Add to Cart
+        </a>
+
+        <br><br>
+
+        <a href="/">Back to Home</a>
+
+    </div>
+
+</body>
+</html>

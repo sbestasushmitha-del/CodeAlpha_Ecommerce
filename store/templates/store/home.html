@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My E-Commerce Store</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #263238;
+        }
+
+        h2 {
+            color: #1565c0;
+        }
+
+        a {
+            color: white;
+            background-color: #1565c0;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 5px;
+        }
+
+        a:hover {
+            background-color: #0d47a1;
+        }
+
+        .product-card {
+            background-color: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .product-card h3 {
+            color: #1565c0;
+        }
+
+        .product-card p {
+            color: #555;
+        }
+
+        hr {
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Welcome to My Online Store</h1>
+
+    <div style="text-align:center;">
+
+        {% if user.is_authenticated %}
+            <h3>Welcome, {{ user.username }}!</h3>
+            <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+
+    </div>
+
+    <hr>
+
+    <h2>Our Products</h2>
+
+    {% for product in products %}
+
+        <div class="product-card">
+
+            <h3>{{ product.name }}</h3>
+
+            <p>{{ product.description }}</p>
+
+            <p><b>Price: ₹{{ product.price }}</b></p>
+
+            <a href="{% url 'product_detail' product.id %}">
+                View Details
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>No products available.</p>
+
+    {% endfor %}
+
+    <div style="text-align:center;">
+        <a href="{% url 'cart' %}">View Cart</a>
+    </div>
+
+</body>
+</html>

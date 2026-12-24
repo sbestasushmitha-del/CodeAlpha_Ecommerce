@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            padding: 30px;
+        }
+
+        .checkout-box {
+            background: white;
+            padding: 25px;
+            margin: auto;
+            width: 50%;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1565c0;
+        }
+
+        input, textarea {
+            width: 95%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #1565c0;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0d47a1;
+        }
+
+        a {
+            color: #1565c0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="checkout-box">
+
+        <h1>Checkout</h1>
+
+        <h2>Total Amount: ₹{{ total }}</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Customer Name:</label>
+            <input type="text" name="customer_name" required>
+
+            <label>Email:</label>
+            <input type="email" name="email" required>
+
+            <label>Address:</label>
+            <textarea name="address" required></textarea>
+
+            <button type="submit">Place Order</button>
+        </form>
+
+        <br>
+
+        <a href="{% url 'cart' %}">Back to Cart</a>
+
+    </div>
+
+</body>
+</html>
